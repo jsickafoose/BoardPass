@@ -1,0 +1,5 @@
+# Third-party and generated files: hide from GitHub's language stats and collapse in diffs.
+BoardPass/web/vendor/** linguist-vendored -diff
+tools/three-bundle/package-lock.json linguist-generated
+
+*.png binary

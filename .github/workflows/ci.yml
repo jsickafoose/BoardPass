@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Python files compile
+        run: python3 -m py_compile BoardPass/*.py BoardPass/core/*.py tools/*.py
+
+      - name: JavaScript files parse
+        run: for f in BoardPass/web/js/*.js; do node --check "$f"; done
+
+      - name: Metadata is valid JSON
+        run: python3 -m json.tool metadata.json > /dev/null
+
+      - name: Build PCM package
+        run: python3 tools/build_pcm.py
+
+      - name: Upload package
+        uses: actions/upload-artifact@v7
+        with:
+          name: pcm-package
+          path: dist/*.zip

@@ -1,0 +1,66 @@
+name: Release
+
+# Builds the PCM package for a version tag (v1.0.0, ...) and attaches it to a draft release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Tag matches version.py
+        run: |
+          version=$(python3 -c "import sys; sys.path.insert(0, 'BoardPass'); from version import VERSION; print(VERSION)")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version.py ($version)"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build PCM package
+        run: python3 tools/build_pcm.py
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 { on = 1; next }
+            on && /^(## )?\[/ { exit }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "::error::CHANGELOG.md has no entries under ## [$VERSION]"
+            exit 1
+          fi
+          {
+            echo
+            echo "Install: download the zip below, then in KiCad open Plugin and Content Manager > Install from File."
+            echo
+            echo "SHA-256 of BoardPass-$VERSION-pcm.zip: \`$(sha256sum dist/*.zip | cut -d' ' -f1)\`"
+          } >> notes.md
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --draft --title "$GITHUB_REF_NAME" --notes-file notes.md
+
+      - name: Upload KiCad PCM submission files
+        uses: actions/upload-artifact@v7
+        with:
+          name: pcm-submission
+          path: dist/pcm-submission/
+
+      - name: Show submission metadata
+        run: |
+          {
+            echo "### metadata.json for gitlab.com/kicad/addons/metadata"
+            echo
+            echo '```json'
+            cat dist/pcm-submission/*/metadata.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

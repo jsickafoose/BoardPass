@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+BoardPass/config.json
+tools/three-bundle/node_modules/
+dist/
+BoardPass/boardpass.json
+BoardPass/boardpass.log

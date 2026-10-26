@@ -1,0 +1,28 @@
+{
+  "$schema": "https://go.kicad.org/pcm/schemas/v1",
+  "name": "BoardPass",
+  "description": "Share your KiCad design with people who don't have KiCad: one HTML file with linked schematic, PCB and 3D views.",
+  "description_full": "Exports a BoardPass: one self-contained HTML file with your design, for the people on your team who don't have KiCad, such as firmware developers, technicians and test or quality engineers. It opens offline in any current browser, so you can email it or put it on a shared drive.\n\nIt has three linked views: the schematic (all sheets, hierarchy navigation), the 2D PCB (all layers, layer controls, measurement) and a 3D board with component models. Clicking a net or component highlights it in every view, and the information pane lists its connectivity across schematic sheets, the board layers it uses, pins, parameters and more.\n\nRuns from the PCB editor on KiCad 9 and 10. Save the schematic and board before exporting.\n\nThe single-file idea and the pad geometry code come from Interactive HTML BOM by qu1ck.",
+  "identifier": "com.github.jsickafoose.BoardPass",
+  "type": "plugin",
+  "author": {
+    "name": "jsickafoose",
+    "contact": {
+      "github": "https://github.com/jsickafoose"
+    }
+  },
+  "license": "MIT",
+  "resources": {
+    "homepage": "https://github.com/jsickafoose/BoardPass"
+  },
+  "tags": ["sharing", "viewer", "html", "schematic", "pcb", "view-3d", "cross-probe", "documentation"],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "status": "stable",
+      "kicad_version": "9.0",
+      "kicad_version_max": "10.99",
+      "runtime": "swig"
+    }
+  ]
+}

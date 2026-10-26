@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/jsickafoose/BoardPass/security/advisories/new
+    about: Report it privately. Only the maintainer can see these reports.
+  - name: General KiCad questions
+    url: https://forum.kicad.info/
+    about: For questions about KiCad itself rather than this plugin.

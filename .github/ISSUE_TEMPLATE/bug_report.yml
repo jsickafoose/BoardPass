@@ -1,0 +1,68 @@
+name: Bug report
+description: Something doesn't work or looks wrong.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Issues are public, so don't attach a design you can't share.
+        Report security problems privately from the Security tab instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What went wrong, and what you expected instead. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: If you can, reproduce it on one of KiCad's demo projects (for example complex_hierarchy or video) and say which one.
+      placeholder: |
+        1. Open ...
+        2. Run Export BoardPass with ...
+        3. In the viewer, click ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - Installing or loading the plugin
+        - Settings dialog or generating the file
+        - Schematic view
+        - PCB view
+        - 3D view
+        - Information pane or search
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: kicad-version
+    attributes:
+      label: KiCad version
+      description: In KiCad, open Help → About KiCad → Copy Version Info and paste it here.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      description: Only needed for problems in the generated viewer.
+      placeholder: "Chrome 142, Firefox 145, ..."
+  - type: textarea
+    id: log
+    attributes:
+      label: Plugin log
+      description: "Paste boardpass.log from the export that went wrong. The error message shows where it is; by default it's in KiCad's settings folder (Windows %APPDATA%\\kicad\\10.0, macOS ~/Library/Preferences/kicad/10.0, Linux ~/.config/kicad/10.0). It contains file paths and part names, so read it first. For problems in the viewer page, add any errors from the browser console (F12)."
+      render: text

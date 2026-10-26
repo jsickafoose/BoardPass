@@ -1,0 +1,11 @@
+{
+  "name": "three-bundle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds BoardPass/web/vendor/three.bundle.min.js. Run build.ps1.",
+  "license": "MIT",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.186.1"
+  }
+}
